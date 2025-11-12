@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Signup | MediBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="themed">
+  <header class="topbar">
+    <a class="brand" href="index.html">MediBridge</a>
+    <nav>
+      <a href="index.html">Back to Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-card slide-up">
+      <h2>Create your Doctor account</h2>
+      <form id="signupForm" class="form">
+        <div class="grid-2">
+          <label>Full name
+            <input required id="name" placeholder="Dr. John Smith" />
+          </label>
+          <label>Email
+            <input type="email" required id="email" placeholder="dr.john@example.com" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>Password
+            <input type="password" required id="password" placeholder="••••••••" />
+          </label>
+          <label>Specialty
+            <input id="specialty" placeholder="Cardiology, Neurology..." />
+          </label>
+        </div>
+        <label>Profile picture (optional)
+          <input type="file" id="avatar" accept="image/*" />
+        </label>
+        <button class="btn primary w-100" type="submit">Create Doctor Account</button>
+      </form>
+      <div class="muted">
+        Already have an account? <a href="doctor_login.html">Login</a>
+      </div>
+      <div class="muted mt-10">
+        Patient? <a href="patient_signup.html">Sign up as Patient</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> MediBridge Hospital</div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

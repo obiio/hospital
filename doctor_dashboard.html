@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Dashboard | MediBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="themed">
+  <section class="dashboard">
+    <aside class="sidebar">
+      <div class="profile">
+        <img id="doctorAvatar" class="avatar" src="https://i.pravatar.cc/100?img=12" alt="avatar">
+        <div>
+          <div id="doctorName" class="name">Dr. Loading...</div>
+          <div id="doctorSpecialty" class="muted">General</div>
+        </div>
+      </div>
+
+      <div class="availability">
+        <h4>Availability</h4>
+        <label class="switch">
+          <input type="checkbox" id="availableToggle">
+          <span class="slider"></span>
+        </label>
+        <label>Free at
+          <input type="time" id="freeAt">
+        </label>
+        <button class="btn secondary" id="saveAvailability">Save</button>
+      </div>
+
+      <a class="btn ghost" href="#" id="logoutBtn">Logout</a>
+    </aside>
+
+    <section class="content">
+      <h2>Your Chats</h2>
+      <div class="chat-list" id="chatList">
+        <!-- Chats loaded dynamically -->
+      </div>
+    </section>
+  </section>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> MediBridge Hospital</div>
+  </footer>
+
+  <!-- Only main.js -->
+  <script src="main.js" defer></script>
+</body>
+</html>

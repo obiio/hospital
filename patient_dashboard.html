@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard | MediBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- AI CSS -->
+  <style>
+    .fab {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+      cursor: pointer;
+      z-index: 1000;
+      transition: transform 0.2s;
+    }
+    .fab:hover { transform: scale(1.1); }
+    .fab.pulse { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(0, 123, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+    }
+
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .modal-content {
+      background: white;
+      width: 90%;
+      max-width: 420px;
+      height: 75vh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: #007bff;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ai-log {
+      flex: 1;
+      padding: 16px;
+      overflow-y: auto;
+      background: #f8f9fa;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .ai-msg {
+      margin: 10px 0;
+      padding: 11px 16px;
+      border-radius: 18px;
+      max-width: 82%;
+      word-wrap: break-word;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ai-msg.user {
+      background: #007bff;
+      color: white;
+      align-self: flex-end;
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-msg.ai {
+      background: white;
+      color: #333;
+      align-self: flex-start;
+      border: 1px solid #e0e0e0;
+      border-bottom-left-radius: 4px;
+    }
+
+    .ai-input {
+      display: flex;
+      padding: 12px;
+      background: white;
+      border-top: 1px solid #eee;
+      gap: 8px;
+    }
+
+    /* CRITICAL: INPUT IS FULLY INTERACTIVE */
+    #aiPrompt {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: 24px;
+      font-size: 15px;
+      outline: none;
+      background: white;
+      color: #333;
+      caret-color: #007bff;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      pointer-events: auto !important;
+      z-index: 3000;
+      user-select: text;
+    }
+
+    #aiPrompt:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    }
+
+    .ai-input button {
+      padding: 0 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 24px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .ai-input button:hover {
+      background: #0056b3;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="themed">
+  <section class="dashboard">
+    <aside class="sidebar">
+      <div class="profile">
+        <img id="patientAvatar" class="avatar" src="https://i.pravatar.cc/100?img=1" alt="avatar">
+        <div>
+          <div id="patientName" class="name">Loading...</div>
+          <div class="muted">Patient</div>
+        </div>
+      </div>
+      <a class="btn ghost" href="#" id="logoutBtn">Logout</a>
+    </aside>
+
+    <section class="content">
+      <h2>Find a Doctor</h2>
+      <div class="filters">
+        <input id="search" placeholder="Search by name or specialty" />
+      </div>
+      <div class="doctor-list" id="doctorList">
+        <!-- Doctors loaded here by main.js -->
+      </div>
+
+      <!-- AI BUTTON -->
+      <button id="aiFab" class="fab pulse" title="Ask AI">AI</button>
+
+      <!-- AI MODAL -->
+      <div id="aiModal" class="modal hidden">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h3>AI Health Assistant</h3>
+            <button id="aiClose" class="icon-btn">X</button>
+          </div>
+          <div id="aiLog" class="ai-log">
+            <div class="ai-msg ai">Hello! How can I help you today?</div>
+          </div>
+          <div class="ai-input">
+            <input 
+              id="aiPrompt" 
+              placeholder="Describe your symptom or question..." 
+              autocomplete="off"
+              spellcheck="true"
+              autocorrect="on"
+              autocapitalize="sentences"
+              type="text"
+            />
+            <button id="aiSend">Send</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> MediBridge Hospital</div>
+  </footer>
+
+  <!-- main.js -->
+  <script src="main.js" defer></script>
+
+  <!-- CRITICAL: STOP GLOBAL KEYDOWN FROM BLOCKING AI INPUT -->
+  <script>
+    // This runs AFTER main.js
+    document.addEventListener('DOMContentLoaded', () => {
+      const aiInput = document.getElementById('aiPrompt');
+
+      if (!aiInput) return;
+
+      // Stop ALL keydown events from bubbling when AI input is focused
+      aiInput.addEventListener('keydown', (e) => {
+        e.stopImmediatePropagation();
+      }, true);
+
+      aiInput.addEventListener('input', (e) => {
+        e.stopImmediatePropagation();
+      }, true);
+
+      // Open modal → focus input
+      document.getElementById('aiFab')?.addEventListener('click', () => {
+        setTimeout(() => aiInput.focus(), 200);
+      });
+
+      // Optional: log for debugging
+      console.log('%cAI Input Ready – You can type!', 'color: #0c0; font-weight: bold;');
+    });
+  </script>
+</body>
+</html>

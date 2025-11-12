@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat | MediBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="themed">
+  <section class="chat-page">
+    <aside class="sidebar">
+      <div class="profile">
+        <img id="myAvatar" class="avatar" src="https://i.pravatar.cc/100?img=2" alt="avatar">
+        <div>
+          <div id="myName" class="name">Loading...</div>
+          <div id="myRole" class="muted">Patient</div>
+        </div>
+      </div>
+      <a class="btn ghost" href="#" id="backBtn">Back to Dashboard</a>
+    </aside>
+
+    <section class="chat-content">
+      <div class="chat-header">
+        <img id="otherAvatar" class="avatar" src="https://i.pravatar.cc/100?img=11" alt="avatar">
+        <div class="meta">
+          <div id="otherName" class="name">Dr. Loading...</div>
+          <div id="otherInfo" class="muted">General</div>
+        </div>
+      </div>
+
+      <div id="log" class="chat-log"></div>
+
+      <div class="typing-indicator" id="typingIndicator" style="display:none;">
+        <span></span><span></span><span></span> typing...
+      </div>
+
+      <div class="composer">
+        <input id="composer" placeholder="Type a message..." autocomplete="off" />
+        <label class="icon-btn" title="Send Image">
+          <input type="file" id="imageInput" accept="image/*" style="display:none;" />
+          Photo
+        </label>
+        <button id="send" class="btn primary">Send</button>
+      </div>
+    </section>
+  </section>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> MediBridge Hospital</div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

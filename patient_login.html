@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Login | MediBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body class="themed">
+  <header class="topbar">
+    <a class="brand" href="index.html">MediBridge</a>
+    <nav>
+      <a href="index.html">Back to Home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="auth-card slide-up">
+      <h2>Patient Login</h2>
+      <form id="loginForm" class="form">
+        <label>Email
+          <input type="email" id="email" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="password" required placeholder="••••••••" />
+        </label>
+        <button class="btn primary w-100" type="submit">Login as Patient</button>
+      </form>
+      <div class="muted">
+        New here? <a href="patient_signup.html">Create a patient account</a>
+      </div>
+      <div class="muted mt-10">
+        Doctor? <a href="doctor_login.html">Login here</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© <span id="year"></span> MediBridge Hospital</div>
+  </footer>
+
+  <!-- Only main.js — Firebase, login logic, everything inside -->
+  <script src="main.js" defer></script>
+</body>
+</html>
